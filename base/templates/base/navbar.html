@@ -1,67 +1,46 @@
-{% load static %}
-<div class="nav-wrapper">
+<nav class="site-nav" aria-label="Main navigation">
 
-	<!-- Link around dots-wrapper added after tutorial video -->
-	<a href="{% url 'home' %}">
-		<div class="dots-wrapper">
-			<div id="dot-1" class="browser-dot"></div>
-			<div id="dot-2" class="browser-dot"></div>
-			<div id="dot-3" class="browser-dot"></div>
-		</div>
-	</a>
-	
+    <button class="menu-toggle"
+            id="menu-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="navigation"
+            aria-label="Open navigation">
 
-	<ul id="navigation">
-		<h2  id="close-btn" style="text-align: center">X</h2>
-		<li><a href="{% url 'home' %}#contact">Contact</a></li>
-		{% if request.user.is_authenticated %}
-			<li><a href="{% url 'account' %}"> Account</a></li>
-			<li><a href="{% url 'logout' %}">Logout</a></li>
-		{% else %}
-			<li><a href="{% url 'login' %}">Login</a></li>
-		{% endif %}
-	</ul>
+        <span></span>
+        <span></span>
+        <span></span>
 
-	<img id="menu-icon" src="{% static 'images/menu.png' %}">
-
-</div>
+    </button>
 
 
-<script type="text/javascript">
-	let menu = 'closed' 
+    <ul id="navigation">
 
-	let menuIcon = document.getElementById('menu-icon')
-	let navigation = document.getElementById('navigation')
-	let closeBtn = document.getElementById('close-btn')
-
-	menuIcon.addEventListener('click', toggleMenu)
-	closeBtn.addEventListener('click', toggleMenu)
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#certifications">Credentials</a></li>
+        <li><a class="nav-contact" href="#contact">Contact</a></li>
 
 
-	function toggleMenu(){
-		if (menu == 'closed'){
-			navigation.style.display = 'block'
-			closeBtn.style.display = 'block'
-			menu = 'open'
-		}else{
-			navigation.style.display = 'none'
-			closeBtn.style.display = 'none'
-			menu = 'closed'
-		}
-	}
+        {% if request.user.is_authenticated %}
 
-	    
-	// Attaching the event listener function to window's resize event
-	
-	window.addEventListener("resize", function(){
-		let width = document.documentElement.clientWidth;
-		if(width > 1080){
-				navigation.style.display = 'block'
-		}else{
-				navigation.style.display = 'none'
-		}
-		menu = 'closed'
-		closeBtn.style.display = 'none'
-	});
-	
-</script>
+            <li class="account-link">
+                <a href="{% url 'account' %}">Account</a>
+            </li>
+
+            <li class="account-link">
+                <a href="{% url 'logout' %}">Logout</a>
+            </li>
+
+        {% else %}
+
+            <li class="account-link">
+                <a href="{% url 'login' %}">Login</a>
+            </li>
+
+        {% endif %}
+
+    </ul>
+
+</nav>
